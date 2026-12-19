@@ -2,6 +2,7 @@
 #define READER_H
 #define _POSIX_C_SOURCE 200809L
 #include <stdio.h>
+#include <stdbool.h>
 #include <ctype.h>
 #include <stdlib.h>
 #include <errno.h>
@@ -26,5 +27,11 @@ struct Value {
     }cons;
   };
 };
+
+typedef struct {
+  const char *source;
+  size_t position;
+  size_t length;
+} Reader;
 
 #endif
