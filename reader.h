@@ -34,4 +34,5 @@ typedef struct {
   size_t length;
 } Reader;
 
+static Value *read_expression(Reader *reader);
 #endif

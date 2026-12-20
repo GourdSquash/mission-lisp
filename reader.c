@@ -72,18 +72,18 @@ static void skip_whitespace(Reader *reader) {
   while (true) {
     while (isspace((unsigned char)peek(reader)))
       advance(reader);
-  }
-  if (peek(reader) == ';') {
-    while (peek(reader) != '\0' && peek(reader) != '\n') {
-      advance(reader);
+
+    if (peek(reader) == ';') {
+      while (peek(reader) != '\0' && peek(reader) != '\n') {
+        advance(reader);
+      }
+      continue;
     }
+    break;
   }
 }
-static int is_delimiter(char c){
-  return c == '\0' ||
-    isspace((unsigned char)c) ||
-    c == '(' ||
-    c == ')';
+static int is_delimiter(char c) {
+  return c == '\0' || isspace((unsigned char)c) || c == '(' || c == ')';
 }
 
 static char *read_token(Reader *reader) {
@@ -94,10 +94,68 @@ static char *read_token(Reader *reader) {
   size_t length = reader->position - start;
   char *token = malloc(length + 1);
   if (!token) {
-    fprintf(stderr,"malloc");
+    fprintf(stderr, "malloc");
     exit(EXIT_FAILURE);
   }
-  memcpy(token,reader->source + start,length);
+  memcpy(token, reader->source + start, length);
   token[length] = '\0';
   return token;
 }
+
+static Value *read_atom(Reader *reader) {
+  char *token = read_token(reader);
+
+  errno = 0;
+  char *end;
+  long number = strtol(token, &end, 10);
+
+  if (token[0] != '\0' &&
+      *end == '\0' &&
+      end != token &&
+      errno != ERANGE) {
+    free(token);
+    return make_integer(number);
+  }
+  if (errno == ERANGE) {
+    fprintf(stderr, "integer out of range: %s\n",token);
+    exit(EXIT_FAILURE);
+  }
+  Value *result = make_symbol(token);
+  free(token);
+  return result;
+}
+
+static Value *read_string(Reader *reader){
+  advance(reader);
+  size_t capacity = 32;
+  size_t length = 0;
+  char *buffer = malloc(capacity);
+  if (!buffer) {
+    fprintf(stderr,"malloc");
+    exit(EXIT_FAILURE);
+  }
+  while (peek(reader) != '"') {
+    char c = advance(reader);
+    if (c == '\0'){
+      fprintf(stderr,"unterminated string\n");
+      exit(EXIT_FAILURE);
+    }
+    if (c == '\\') {
+      c = advance(reader);
+      switch(c) {
+        case 'n':
+          c = '\n';
+          break;
+        case 't':
+          c = '\t';
+          break;
+        case '"':
+        case '\\':
+          break;
+        default:
+          fprintf(stderr,"unknown string escape\n");
+          exit(EXIT_FAILURE);
+          break;
+      }
+    }
+  }
