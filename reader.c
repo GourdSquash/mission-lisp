@@ -125,21 +125,24 @@ static Value *read_atom(Reader *reader) {
   return result;
 }
 
-static Value *read_string(Reader *reader){
+static Value *read_string(Reader *reader) {
   advance(reader);
+
   size_t capacity = 32;
   size_t length = 0;
+
   char *buffer = malloc(capacity);
   if (!buffer) {
-    fprintf(stderr,"malloc");
+    perror("malloc");
     exit(EXIT_FAILURE);
   }
   while (peek(reader) != '"') {
     char c = advance(reader);
-    if (c == '\0'){
-      fprintf(stderr,"unterminated string\n");
+    if (c == '\0') {
+      perror("unterminated string");
       exit(EXIT_FAILURE);
     }
+
     if (c == '\\') {
       c = advance(reader);
       switch(c) {
@@ -153,9 +156,132 @@ static Value *read_string(Reader *reader){
         case '\\':
           break;
         default:
-          fprintf(stderr,"unknown string escape\n");
+          perror("unknown string escape");
           exit(EXIT_FAILURE);
-          break;
       }
     }
+    if (length +1 >= capacity) { /* add MAX_INT checking */
+      capacity *= 2;
+
+      char *new_buffer = realloc(buffer, capacity);
+      if (!new_buffer) {
+        perror("realloc");
+        free(buffer);
+        exit(EXIT_FAILURE);
+      }
+      buffer = new_buffer;
+    }
+    buffer[length++] = c;
   }
+  advance(reader);
+
+  buffer[length] = '\0';
+  Value *result = make_string(buffer);
+  free(buffer);
+  return result;
+}
+
+static Value *read_list(Reader *reader) {
+  advance(reader);
+
+  Value *head = make_nil();
+  Value *tail = NULL;
+
+  while(1) {
+    skip_whitespace(reader);
+
+    char c = peek(reader);
+    if (c == '\0') {
+      perror("Unterminated list");
+      exit(EXIT_FAILURE);
+    }
+    if (c == ')') {
+      advance(reader);
+      return head;
+    }
+    Value *element = read_expression(reader);
+    Value *cell = cons(element, make_nil());
+
+    if (tail) {
+      tail->cons.cdr = cell;
+    } else {
+      head = cell;
+    }
+    tail = cell;
+  }
+}
+
+static Value *read_quote(Reader *reader) {
+  advance(reader);
+  Value *expression = read_expression(reader);
+  return list2(
+      make_symbol("quote"),
+      expression
+      );
+}
+static Value *read_expression(Reader *reader) {
+  skip_whitespace(reader);
+  char c = peek(reader);
+  if (c == '\0') {
+    perror("Unexpected end of input");
+    exit(EXIT_FAILURE);
+  }
+  if (c == '(') return read_list(reader);
+  if (c == ')') {
+    perror("Unexpected ')'");
+    exit(EXIT_FAILURE);
+  }
+  if (c == '\'') return read_quote(reader);
+  if (c == '"') return read_string(reader);
+  return read_atom(reader);
+}
+
+Value *read_program(Reader *reader) {
+  Value *head = make_nil();
+  Value *tail = NULL;
+  while (1) {
+    skip_whitespace(reader);
+    if (peek(reader) == '\0') return head;
+    Value *expression = read_expression(reader);
+    Value *cell = cons(expression, make_nil());
+    if (tail) {
+      tail->cons.cdr = cell;
+    } else {
+      head = cell;
+    }
+    tail = cell;
+  }
+}
+
+void print_value(Value *value) {
+  switch(value->type) {
+    case VAL_NIL:
+      printf("()");
+      break;
+    case VAL_INTEGER:
+      printf("%ld", value->integer);
+      break;
+    case VAL_SYMBOL:
+      printf("%s",value->string);
+      break;
+    case VAL_STRING:
+      printf("\"%s\"", value->string);
+      break;
+    case VAL_CONS: {
+                     printf("(");
+                     Value *current = value;
+                     while(current->type == VAL_CONS) {
+                       print_value(current->cons.car);
+                       current = current->cons.cdr;
+                       if (current->type == VAL_CONS) printf(" ");
+                     }
+                     if (current->type != VAL_NIL) {
+                       printf(" . ");
+                       print_value(current);
+                     }
+                     printf(")");
+                     break;
+                   }
+
+  }
+}
