@@ -17,8 +17,13 @@ typedef enum {
   VAL_STRING,
   VAL_CONS,
 } ValueType;
+typedef struct {
+  int line;
+  int col;
+} SourceLocation;
 struct Value {
   ValueType type;
+  SourceLocation loc;
   union {
     long integer;
     char *string;
@@ -33,6 +38,7 @@ typedef struct {
   const char *source;
   size_t position;
   size_t length;
+  SourceLocation loc;
 } Reader;
 
 static Value *read_expression(Reader *reader);

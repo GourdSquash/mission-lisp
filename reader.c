@@ -54,6 +54,7 @@ Reader make_reader(const char *source) {
       .source = source,
       .position = 0,
       .length = strlen(source),
+      .loc = {0, 0},
   };
 }
 
@@ -65,6 +66,12 @@ static char peek(Reader *reader) {
 static char advance(Reader *reader) {
   if (reader->position >= reader->length)
     return '\0';
+  if (reader->source[reader->position] == '\n') {
+    reader->loc.line++;
+    reader->loc.col = 0;
+  } else {
+    reader->loc.col++;
+  }
   return reader->source[reader->position++];
 }
 
