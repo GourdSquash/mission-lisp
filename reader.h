@@ -10,6 +10,7 @@
 #include <limits.h>
 typedef struct Value Value;
 typedef enum {
+  VAL_VOID,
   VAL_NIL,
   VAL_INTEGER,
   VAL_SYMBOL,
@@ -35,4 +36,7 @@ typedef struct {
 } Reader;
 
 static Value *read_expression(Reader *reader);
+Reader make_reader(const char *source);
+Value *read_program(Reader *reader);
+void print_value(Value *value);
 #endif
