@@ -5,8 +5,6 @@
 #include <stdbool.h>
 #include "reader.h"
 #include "arena.h"
-typedef struct Binding Binding;
-typedef struct Environment Environment;
 
 /* AST */
 /* typedef enum { */
@@ -41,13 +39,4 @@ typedef struct Environment Environment;
 /*   }; */
 /* }; */
 
-struct Binding {
-  char *name;
-  Value *value;
-  Binding *next;
-};
-struct Environment {
-  Binding *bindings;
-  Environment *parent;
-};
 #endif
