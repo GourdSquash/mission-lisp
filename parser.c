@@ -21,7 +21,22 @@ void env_define(char *name, Value *value, Environment *env) {
 
 void env_set(const char *name, Value *val, Environment *env);
 
-Value *eval_list(Value *list, Environment *env);
+Value *eval_if(Value *list, Environment *env);
+Value *eval_lambda(Value *list, Environment *env);
+Value *eval_define(Value *list, Environment *env);
+Value *apply(Value *list, Environment *env);
+Value *eval_list(Value *list, Environment *env){
+  const Value *first = list->cons.car;
+  Value *rest = list->cons.cdr;
+  if (strcmp(first->string,"if") == 0)
+    return eval_if(rest,env);
+  if (strcmp(first->string,"lambda") == 0)
+    return eval_lambda(rest,env);
+  if (strcmp(first->string,"define") == 0)
+    return eval_define(rest,env);
+
+  return apply(list, env);
+}
 
 Value *eval(Value *expression, Environment *env) {
   switch (expression->type) {
