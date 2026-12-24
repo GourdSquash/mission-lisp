@@ -2,7 +2,17 @@
 #define ERROR_H
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 #include "reader.h"
+
+typedef enum {
+  ERROR_READER,
+  ERROR_EVALUATOR,
+  ERROR_SEMANTIC,
+  ERROR_RUNTIME,
+  ERROR_SYSTEM,
+  ERROR_INTERNAL,
+} ErrorCategory;
 
 typedef enum {
   ERR_NONE,
@@ -37,6 +47,20 @@ typedef enum {
   /* internal */
   /* ERR_INVALID_AST, */
   /* ERR_INVALID_IR, */
-}ErrorCode;
+} ErrorCode;
 
+typedef enum {
+  STATUS_OK,
+  STATUS_ERROR,
+} Status;
+
+typedef struct {
+  ErrorCategory category;
+  ErrorCode code;
+  
+  const char *message;
+
+  SourceLocation loc;
+  bool has_location;
+} Error;
 #endif

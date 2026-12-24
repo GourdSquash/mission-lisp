@@ -8,7 +8,9 @@
 #include <errno.h>
 #include <string.h>
 #include <limits.h>
+
 typedef struct SExpr SExpr;
+
 typedef enum {
   SEXPR_VOID,
   SEXPR_NIL,
@@ -17,10 +19,13 @@ typedef enum {
   SEXPR_STRING,
   SEXPR_CONS,
 } SExprType;
+
 typedef struct {
   int line;
   int col;
+  char *source_name;
 } SourceLocation;
+
 struct SExpr {
   SExprType type;
   SourceLocation loc;
