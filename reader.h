@@ -8,28 +8,28 @@
 #include <errno.h>
 #include <string.h>
 #include <limits.h>
-typedef struct Value Value;
+typedef struct SExpr SExpr;
 typedef enum {
-  VAL_VOID,
-  VAL_NIL,
-  VAL_INTEGER,
-  VAL_SYMBOL,
-  VAL_STRING,
-  VAL_CONS,
-} ValueType;
+  SEXPR_VOID,
+  SEXPR_NIL,
+  SEXPR_INTEGER,
+  SEXPR_SYMBOL,
+  SEXPR_STRING,
+  SEXPR_CONS,
+} SExprType;
 typedef struct {
   int line;
   int col;
 } SourceLocation;
-struct Value {
-  ValueType type;
+struct SExpr {
+  SExprType type;
   SourceLocation loc;
   union {
     long integer;
     char *string;
     struct {
-      Value *car;
-      Value *cdr;
+      SExpr *car;
+      SExpr *cdr;
     }cons;
   };
 };
@@ -41,8 +41,8 @@ typedef struct {
   SourceLocation loc;
 } Reader;
 
-static Value *read_expression(Reader *reader);
+static SExpr *read_expression(Reader *reader);
 Reader make_reader(const char *source);
-Value *read_program(Reader *reader);
-void print_value(Value *value);
+SExpr *read_program(Reader *reader);
+void print_sexpr(SExpr *sexpr);
 #endif
