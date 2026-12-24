@@ -1,0 +1,108 @@
+!_TAG_FILE_FORMAT	2	/extended format; --format=1 will not append ;" to lines/
+!_TAG_FILE_SORTED	1	/0=unsorted, 1=sorted, 2=foldcase/
+!_TAG_OUTPUT_EXCMD	mixed	/number, pattern, mixed, or combineV2/
+!_TAG_OUTPUT_FILESEP	slash	/slash or backslash/
+!_TAG_OUTPUT_MODE	u-ctags	/u-ctags or e-ctags/
+!_TAG_PATTERN_LENGTH_LIMIT	96	/0 for no limit/
+!_TAG_PROC_CWD	/workspaces/mission-lisp/	//
+!_TAG_PROGRAM_AUTHOR	Universal Ctags Team	//
+!_TAG_PROGRAM_NAME	Universal Ctags	/Derived from Exuberant Ctags/
+!_TAG_PROGRAM_URL	https://ctags.io/	/official site/
+!_TAG_PROGRAM_VERSION	5.9.0	//
+ARENA_H	arena.h	/^#define ARENA_H$/;"	d
+AST	ast.h	/^#define AST$/;"	d
+AST	ast.h	/^typedef struct AST {$/;"	s
+AST	ast.h	/^} AST;$/;"	t	typeref:struct:AST
+ASTType	ast.h	/^} ASTType;$/;"	t	typeref:enum:__anon0f1b4c630103
+AST_NUMBER	ast.h	/^  AST_NUMBER,$/;"	e	enum:__anon0f1b4c630103
+AST_PSEUDOASM	ast.h	/^  AST_PSEUDOASM,$/;"	e	enum:__anon0f1b4c630103
+Arena	arena.h	/^} Arena;$/;"	t	typeref:struct:__anon3fde59c20108
+ArenaBlock	arena.h	/^typedef struct ArenaBlock {$/;"	s
+ArenaBlock	arena.h	/^} ArenaBlock;$/;"	t	typeref:struct:ArenaBlock
+Arithmetic	arithmetic.ml	/^(defun * (&rest items)$/;"	M
+Binding	parser.h	/^struct Binding {$/;"	s
+Binding	parser.h	/^typedef struct Binding Binding;$/;"	t	typeref:struct:Binding
+CODE_GENERATION	code_generation.h	/^#define CODE_GENERATION$/;"	d
+Environment	parser.h	/^struct Environment {$/;"	s
+Environment	parser.h	/^typedef struct Environment Environment;$/;"	t	typeref:struct:Environment
+PARSER_H	parser.h	/^#define PARSER_H$/;"	d
+READER_H	reader.h	/^#define READER_H$/;"	d
+Reader	reader.h	/^} Reader;$/;"	t	typeref:struct:__anonf94d534e0508
+SourceLocation	reader.h	/^} SourceLocation;$/;"	t	typeref:struct:__anonf94d534e0208
+VAL_CONS	reader.h	/^  VAL_CONS,$/;"	e	enum:__anonf94d534e0103
+VAL_INTEGER	reader.h	/^  VAL_INTEGER,$/;"	e	enum:__anonf94d534e0103
+VAL_NIL	reader.h	/^  VAL_NIL,$/;"	e	enum:__anonf94d534e0103
+VAL_STRING	reader.h	/^  VAL_STRING,$/;"	e	enum:__anonf94d534e0103
+VAL_SYMBOL	reader.h	/^  VAL_SYMBOL,$/;"	e	enum:__anonf94d534e0103
+VAL_VOID	reader.h	/^  VAL_VOID,$/;"	e	enum:__anonf94d534e0103
+Value	reader.h	/^struct Value {$/;"	s
+Value	reader.h	/^typedef struct Value Value;$/;"	t	typeref:struct:Value
+ValueType	reader.h	/^} ValueType;$/;"	t	typeref:enum:__anonf94d534e0103
+_POSIX_C_SOURCE	reader.h	/^#define _POSIX_C_SOURCE /;"	d
+__anon0f1b4c630103	ast.h	/^typedef enum {$/;"	g
+__anon0f1b4c63020a	ast.h	/^  union {$/;"	u	struct:AST
+__anon3fde59c20108	arena.h	/^typedef struct {$/;"	s
+__anonf94d534e0103	reader.h	/^typedef enum {$/;"	g
+__anonf94d534e0208	reader.h	/^typedef struct {$/;"	s
+__anonf94d534e030a	reader.h	/^  union {$/;"	u	struct:Value
+__anonf94d534e0408	reader.h	/^    struct {$/;"	s	union:Value::__anonf94d534e030a
+__anonf94d534e0508	reader.h	/^typedef struct {$/;"	s
+advance	reader.c	/^static char advance(Reader *reader) {$/;"	f	typeref:typename:char	file:
+alignForward	arena.c	/^static bool alignForward(size_t value, size_t alignment, size_t *result){$/;"	f	typeref:typename:bool	file:
+allocateValue	reader.c	/^Value *allocateValue(ValueType type) {$/;"	f	typeref:typename:Value *
+arenaAlloc	arena.c	/^void *arenaAlloc(Arena *arena, size_t size, size_t alignment) {$/;"	f	typeref:typename:void *
+arenaBlockCreate	arena.c	/^static ArenaBlock *arenaBlockCreate(size_t capacity) {$/;"	f	typeref:typename:ArenaBlock *	file:
+arenaCreate	arena.c	/^Arena arenaCreate(size_t block_size) {$/;"	f	typeref:typename:Arena
+arenaDestroy	arena.c	/^void arenaDestroy(Arena *arena){$/;"	f	typeref:typename:void
+arenaReset	arena.c	/^void arenaReset (Arena *arena) {$/;"	f	typeref:typename:void
+bindings	parser.h	/^  Binding *bindings;$/;"	m	struct:Environment	typeref:typename:Binding *
+block_size	arena.h	/^  size_t block_size;$/;"	m	struct:__anon3fde59c20108	typeref:typename:size_t
+capacity	arena.h	/^  size_t capacity;$/;"	m	struct:ArenaBlock	typeref:typename:size_t
+car	reader.h	/^      Value *car;$/;"	m	struct:Value::__anonf94d534e030a::__anonf94d534e0408	typeref:typename:Value *
+cdr	reader.h	/^      Value *cdr;$/;"	m	struct:Value::__anonf94d534e030a::__anonf94d534e0408	typeref:typename:Value *
+col	reader.h	/^  int col;$/;"	m	struct:__anonf94d534e0208	typeref:typename:int
+cons	reader.c	/^Value *cons(Value *car, Value *cdr) {$/;"	f	typeref:typename:Value *
+cons	reader.h	/^    }cons;$/;"	m	union:Value::__anonf94d534e030a	typeref:struct:Value::__anonf94d534e030a::__anonf94d534e0408
+current	arena.h	/^  ArenaBlock *current;$/;"	m	struct:__anon3fde59c20108	typeref:typename:ArenaBlock *
+data	arena.h	/^  unsigned char *data;$/;"	m	struct:ArenaBlock	typeref:typename:unsigned char *
+first	arena.h	/^  ArenaBlock *first;$/;"	m	struct:__anon3fde59c20108	typeref:typename:ArenaBlock *
+generate_expression	code_generation.c	/^void generate_expression (AST *node) {$/;"	f	typeref:typename:void
+integer	reader.h	/^    long integer;$/;"	m	union:Value::__anonf94d534e030a	typeref:typename:long
+is_delimiter	reader.c	/^static int is_delimiter(char c) {$/;"	f	typeref:typename:int	file:
+item	arithmetic.ml	/^  (let ((item (car items))$/;"	f
+length	reader.h	/^  size_t length;$/;"	m	struct:__anonf94d534e0508	typeref:typename:size_t
+line	reader.h	/^  int line;$/;"	m	struct:__anonf94d534e0208	typeref:typename:int
+list1	reader.c	/^Value *list1(Value *a) { return cons(a, make_nil); }$/;"	f	typeref:typename:Value *
+list2	reader.c	/^Value *list2(Value *a, Value *b) { return cons(a, list1(b)); }$/;"	f	typeref:typename:Value *
+list3	reader.c	/^Value *list3(Value *a, Value *b, Value *c) { return cons(a, list2(b, c)); }$/;"	f	typeref:typename:Value *
+list4	reader.c	/^Value *list4(Value *a, Value *b, Value *c, Value *d) {$/;"	f	typeref:typename:Value *
+loc	reader.h	/^  SourceLocation loc;$/;"	m	struct:Value	typeref:typename:SourceLocation
+loc	reader.h	/^  SourceLocation loc;$/;"	m	struct:__anonf94d534e0508	typeref:typename:SourceLocation
+main	main.c	/^int main() {$/;"	f	typeref:typename:int
+make_integer	reader.c	/^Value *make_integer(long number) {$/;"	f	typeref:typename:Value *
+make_nil	reader.c	/^Value *make_nil() { return allocateValue(VAL_NIL); }$/;"	f	typeref:typename:Value *
+make_reader	reader.c	/^Reader make_reader(const char *source) {$/;"	f	typeref:typename:Reader
+make_string	reader.c	/^Value *make_string(const char *text) {$/;"	f	typeref:typename:Value *
+make_symbol	reader.c	/^Value *make_symbol(const char *name) {$/;"	f	typeref:typename:Value *
+name	parser.h	/^  char *name;$/;"	m	struct:Binding	typeref:typename:char *
+next	arena.h	/^  struct ArenaBlock *next;$/;"	m	struct:ArenaBlock	typeref:struct:ArenaBlock *
+next	parser.h	/^  Binding *next;$/;"	m	struct:Binding	typeref:typename:Binding *
+number	ast.h	/^    long number;$/;"	m	union:AST::__anon0f1b4c63020a	typeref:typename:long
+offset	arena.h	/^  size_t offset;$/;"	m	struct:ArenaBlock	typeref:typename:size_t
+parent	parser.h	/^  Environment *parent;$/;"	m	struct:Environment	typeref:typename:Environment *
+peek	reader.c	/^static char peek(Reader *reader) {$/;"	f	typeref:typename:char	file:
+position	reader.h	/^  size_t position;$/;"	m	struct:__anonf94d534e0508	typeref:typename:size_t
+print_value	reader.c	/^void print_value(Value *value) {$/;"	f	typeref:typename:void
+read_atom	reader.c	/^static Value *read_atom(Reader *reader) {$/;"	f	typeref:typename:Value *	file:
+read_expression	reader.c	/^static Value *read_expression(Reader *reader) {$/;"	f	typeref:typename:Value *	file:
+read_list	reader.c	/^static Value *read_list(Reader *reader) {$/;"	f	typeref:typename:Value *	file:
+read_program	reader.c	/^Value *read_program(Reader *reader) {$/;"	f	typeref:typename:Value *
+read_quote	reader.c	/^static Value *read_quote(Reader *reader) {$/;"	f	typeref:typename:Value *	file:
+read_string	reader.c	/^static Value *read_string(Reader *reader) {$/;"	f	typeref:typename:Value *	file:
+read_token	reader.c	/^static char *read_token(Reader *reader) {$/;"	f	typeref:typename:char *	file:
+skip_whitespace	reader.c	/^static void skip_whitespace(Reader *reader) {$/;"	f	typeref:typename:void	file:
+source	reader.h	/^  const char *source;$/;"	m	struct:__anonf94d534e0508	typeref:typename:const char *
+string	reader.h	/^    char *string;$/;"	m	union:Value::__anonf94d534e030a	typeref:typename:char *
+type	ast.h	/^  ASTType type;$/;"	m	struct:AST	typeref:typename:ASTType
+type	reader.h	/^  ValueType type;$/;"	m	struct:Value	typeref:typename:ValueType
+value	parser.h	/^  Value *value;$/;"	m	struct:Binding	typeref:typename:Value *
