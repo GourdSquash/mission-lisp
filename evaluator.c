@@ -19,14 +19,14 @@ SExpr *eval_list(SExpr *list, Environment *env){
 
 SExpr *eval(SExpr *expression, Environment *env) {
   switch (expression->type) {
-    case SEXPR_NIL:
-    case SEXPR_INTEGER:
-    case SEXPR_STRING:
-    case SEXPR_VOID:
+    case EXPR_NIL:
+    case EXPR_INTEGER:
+    case EXPR_STRING:
+    case EXPR_VOID:
       return expression;
-    case SEXPR_SYMBOL:
+    case EXPR_SYMBOL:
       return env_lookup(expression->string, env);
-    case SEXPR_CONS:
+    case EXPR_CONS:
       return eval_list(expression, env);
     default:
       return NULL;
