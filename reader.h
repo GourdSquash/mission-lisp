@@ -8,6 +8,7 @@
 #include <errno.h>
 #include <string.h>
 #include <limits.h>
+#include "garbage_collection.h"
 
 typedef struct SExpr SExpr;
 
@@ -29,6 +30,8 @@ typedef struct {
 struct SExpr {
   SExprType type;
   SourceLocation loc;
+  SExpr *next;
+  bool marked;
   union {
     long integer;
     char *string;

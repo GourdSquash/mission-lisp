@@ -1,23 +1,13 @@
 #include "reader.h"
 
-SExpr *allocateSExpr(SExprType type) {
-  SExpr *expression = calloc(1, sizeof(SExpr));
-  if (!expression) {
-    fprintf(stderr, "calloc");
-    exit(EXIT_FAILURE);
-  }
-  expression->type = type;
-  return expression;
-}
-
-SExpr *make_nil() { return allocateSExpr(EXPR_NIL); }
+SExpr *make_nil() { return allocateExpression(EXPR_NIL); }
 SExpr *make_integer(long number) {
-  SExpr *expression = allocateSExpr(EXPR_INTEGER);
+  SExpr *expression = allocateExpression(EXPR_INTEGER);
   expression->integer = number;
   return expression;
 }
 SExpr *make_symbol(const char *name) {
-  SExpr *expression = allocateSExpr(EXPR_SYMBOL);
+  SExpr *expression = allocateExpression(EXPR_SYMBOL);
   expression->string = strdup(name);
   if (!expression->string) {
     fprintf(stderr, "strdup");
@@ -26,7 +16,7 @@ SExpr *make_symbol(const char *name) {
   return expression;
 }
 SExpr *make_string(const char *text) {
-  SExpr *expression = allocateSExpr(EXPR_STRING);
+  SExpr *expression = allocateExpression(EXPR_STRING);
   expression->string = strdup(text);
   if (!expression->string) {
     fprintf(stderr, "strdup");
@@ -36,7 +26,7 @@ SExpr *make_string(const char *text) {
 }
 
 SExpr *cons(SExpr *car, SExpr *cdr) {
-  SExpr *expression = allocateSExpr(EXPR_CONS);
+  SExpr *expression = allocateExpression(EXPR_CONS);
   expression->cons.car = car;
   expression->cons.cdr = cdr;
   return expression;
