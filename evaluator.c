@@ -1,10 +1,16 @@
 #include "evaluator.h"
 
-SExpr *eval_if(SExpr *list, Environment *env);
-SExpr *eval_lambda(SExpr *list, Environment *env);
-SExpr *eval_define(SExpr *list, Environment *env);
-SExpr *apply(SExpr *list, Environment *env);
-SExpr *eval_list(SExpr *list, Environment *env){
+EvalResult *eval_if(SExpr *list, Environment *env);
+
+EvalResult *eval_lambda(SExpr *list, Environment *env);
+
+EvalResult *eval_define(SExpr *list, Environment *env);
+
+EvalResult *apply(SExpr *list, Environment *env);
+
+bool check_arity(SExpr *list);
+
+EvalResult *eval_list(SExpr *list, Environment *env){
   const SExpr *first = list->cons.car;
   SExpr *rest = list->cons.cdr;
   if (strcmp(first->string,"if") == 0)
@@ -17,13 +23,15 @@ SExpr *eval_list(SExpr *list, Environment *env){
   return apply(list, env);
 }
 
-SExpr *eval(SExpr *expression, Environment *env) {
+EvalResult *eval(SExpr *expression, Environment *env) {
+  EvalResult *result = malloc(sizeof (EvalResult));
+
   switch (expression->type) {
     case EXPR_NIL:
     case EXPR_INTEGER:
     case EXPR_STRING:
     case EXPR_VOID:
-      return expression;
+      result->expression = expression;
     case EXPR_SYMBOL:
       return env_lookup(expression->string, env);
     case EXPR_CONS:
@@ -31,4 +39,5 @@ SExpr *eval(SExpr *expression, Environment *env) {
     default:
       return NULL;
   }
+  return result;
 }
