@@ -1,45 +1,45 @@
 #include "reader.h"
 
 SExpr *allocateSExpr(SExprType type) {
-  SExpr *sexpr = calloc(1, sizeof(SExpr));
-  if (!sexpr) {
+  SExpr *expression = calloc(1, sizeof(SExpr));
+  if (!expression) {
     fprintf(stderr, "calloc");
     exit(EXIT_FAILURE);
   }
-  sexpr->type = type;
-  return sexpr;
+  expression->type = type;
+  return expression;
 }
 
-SExpr *make_nil() { return allocateSExpr(SEXPR_NIL); }
+SExpr *make_nil() { return allocateSExpr(EXPR_NIL); }
 SExpr *make_integer(long number) {
-  SExpr *sexpr = allocateSExpr(SEXPR_INTEGER);
-  sexpr->integer = number;
-  return sexpr;
+  SExpr *expression = allocateSExpr(EXPR_INTEGER);
+  expression->integer = number;
+  return expression;
 }
 SExpr *make_symbol(const char *name) {
-  SExpr *sexpr = allocateSExpr(SEXPR_SYMBOL);
-  sexpr->string = strdup(name);
-  if (!sexpr->string) {
+  SExpr *expression = allocateSExpr(EXPR_SYMBOL);
+  expression->string = strdup(name);
+  if (!expression->string) {
     fprintf(stderr, "strdup");
     exit(EXIT_FAILURE);
   }
-  return sexpr;
+  return expression;
 }
 SExpr *make_string(const char *text) {
-  SExpr *sexpr = allocateSExpr(SEXPR_STRING);
-  sexpr->string = strdup(text);
-  if (!sexpr->string) {
+  SExpr *expression = allocateSExpr(EXPR_STRING);
+  expression->string = strdup(text);
+  if (!expression->string) {
     fprintf(stderr, "strdup");
     exit(EXIT_FAILURE);
   }
-  return sexpr;
+  return expression;
 }
 
 SExpr *cons(SExpr *car, SExpr *cdr) {
-  SExpr *sexpr = allocateSExpr(SEXPR_CONS);
-  sexpr->cons.car = car;
-  sexpr->cons.cdr = cdr;
-  return sexpr;
+  SExpr *expression = allocateSExpr(EXPR_CONS);
+  expression->cons.car = car;
+  expression->cons.cdr = cdr;
+  return expression;
 }
 
 SExpr *list1(SExpr *a) { return cons(a, make_nil); }
@@ -260,31 +260,31 @@ SExpr *read_program(Reader *reader) {
   }
 }
 
-void print_sexpr(SExpr *sexpr) {
-  switch(sexpr->type) {
-    case SEXPR_NIL:
+void print_expression(SExpr *expression) {
+  switch(expression->type) {
+    case EXPR_NIL:
       printf("()");
       break;
-    case SEXPR_INTEGER:
-      printf("%ld", sexpr->integer);
+    case EXPR_INTEGER:
+      printf("%ld", expression->integer);
       break;
-    case SEXPR_SYMBOL:
-      printf("%s",sexpr->string);
+    case EXPR_SYMBOL:
+      printf("%s",expression->string);
       break;
-    case SEXPR_STRING:
-      printf("\"%s\"", sexpr->string);
+    case EXPR_STRING:
+      printf("\"%s\"", expression->string);
       break;
-    case SEXPR_CONS: {
+    case EXPR_CONS: {
                      printf("(");
-                     SExpr *current = sexpr;
-                     while(current->type == SEXPR_CONS) {
-                       print_sexpr(current->cons.car);
+                     SExpr *current = expression;
+                     while(current->type == EXPR_CONS) {
+                       print_expression(current->cons.car);
                        current = current->cons.cdr;
-                       if (current->type == SEXPR_CONS) printf(" ");
+                       if (current->type == EXPR_CONS) printf(" ");
                      }
-                     if (current->type != SEXPR_NIL) {
+                     if (current->type != EXPR_NIL) {
                        printf(" . ");
-                       print_sexpr(current);
+                       print_expression(current);
                      }
                      printf(")");
                      break;

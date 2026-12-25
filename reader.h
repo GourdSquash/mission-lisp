@@ -12,12 +12,12 @@
 typedef struct SExpr SExpr;
 
 typedef enum {
-  SEXPR_VOID,
-  SEXPR_NIL,
-  SEXPR_INTEGER,
-  SEXPR_SYMBOL,
-  SEXPR_STRING,
-  SEXPR_CONS,
+  EXPR_VOID,
+  EXPR_NIL,
+  EXPR_INTEGER,
+  EXPR_SYMBOL,
+  EXPR_STRING,
+  EXPR_CONS,
 } SExprType;
 
 typedef struct {
@@ -49,5 +49,5 @@ typedef struct {
 static SExpr *read_expression(Reader *reader);
 Reader make_reader(const char *source);
 SExpr *read_program(Reader *reader);
-void print_sexpr(SExpr *sexpr);
+void print_expression(SExpr *expression);
 #endif

@@ -1,0 +1,67 @@
+# Compiled executables
+*.o
+*.obj
+*.out
+*.exe
+*.so
+*.dll
+*.dylib
+*.a
+*.lib
+
+# Debugging and profiling
+*.core
+core
+core.*
+*.gcda
+*.gcno
+*.profraw
+*.profdata
+
+# Build directories
+build/
+bin/
+dist/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+
+# Vim
+*.swp
+*.swo
+.Session.vim
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE/editor directories
+.idea/
+.vscode/
+
+# CMake generated files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+Makefile.cmake
+
+# Autotools generated files
+autom4te.cache/
+config.log
+config.status
+
